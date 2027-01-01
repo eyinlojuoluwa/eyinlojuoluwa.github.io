@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adekunle Akinjobi Ajibode | News</title>
+  <meta name="description" content="Recent academic, industry, and research news and milestones for Adekunle Akinjobi Ajibode." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F6', ink: '#1E293B', slateDeep: '#2C3E50',
+            coral: '#E74C3C', coralDark: '#C0392B', night: '#0F172A', nightCard: '#1E293B',
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .editorial-grid-bg { background-image: radial-gradient(rgba(44, 62, 80, 0.08) 1px, transparent 1px); background-size: 24px 24px; }
+    .dark .editorial-grid-bg { background-image: radial-gradient(rgba(226, 232, 240, 0.06) 1px, transparent 1px); }
+  </style>
+</head>
+
+<body class="bg-paper text-ink dark:bg-night dark:text-slate-100 font-sans antialiased transition-colors duration-300 editorial-grid-bg min-h-screen flex flex-col">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 glass-nav bg-paper/85 dark:bg-night/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-slateDeep dark:bg-coral text-white font-mono text-xs font-semibold flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">AA</span>
+        <span class="font-serif font-bold text-lg tracking-tight text-slateDeep dark:text-white">Adekunle Ajibode</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="index.html" class="hover:text-coral transition-colors pb-1 border-b-2 border-transparent">About</a>
+        <a href="research.html" class="hover:text-coral transition-colors pb-1 border-b-2 border-transparent">Research</a>
+        <a href="tools.html" class="hover:text-coral transition-colors pb-1 border-b-2 border-transparent">Tools</a>
+        <a href="teaching.html" class="hover:text-coral transition-colors pb-1 border-b-2 border-transparent">Teaching</a>
+        <a href="news.html" class="text-coral border-b-2 border-coral pb-1">News</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="cv/Adekunle_Ajibode_CV.pdf" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border border-slateDeep dark:border-slate-500 text-slateDeep dark:text-slate-100 hover:bg-slateDeep hover:text-white dark:hover:bg-coral dark:hover:border-coral transition-colors">
+          CV
+        </a>
+        <button id="themeToggle" type="button" aria-label="Toggle dark mode"
+                class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 text-slateDeep dark:text-amber-300 hover:border-coral transition-colors">
+          <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.07l-.71.71M6.34 17.66l-.71.71m12.73 0l-.71-.71M6.34 6.34l-.71-.71M12 7a5 5 0 100 10 5 5 0 000-10z" /></svg>
+          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" /></svg>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Open menu"
+                class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 text-slateDeep dark:text-slate-100">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-paper dark:bg-night px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="index.html" class="block py-1.5 hover:text-coral">About</a>
+      <a href="research.html" class="block py-1.5 hover:text-coral">Research</a>
+      <a href="tools.html" class="block py-1.5 hover:text-coral">Tools</a>
+      <a href="teaching.html" class="block py-1.5 hover:text-coral">Teaching</a>
+      <a href="news.html" class="block py-1.5 text-coral font-semibold">News</a>
+      <a href="cv/Adekunle_Ajibode_CV.pdf" target="_blank" class="inline-block mt-2 px-3 py-1.5 rounded-lg border border-slateDeep dark:border-slate-500 text-xs font-mono font-semibold">Download CV</a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT: NEWS -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex-1 space-y-10">
+
+    <!-- Header -->
+    <div>
+      <p class="text-xs font-mono uppercase tracking-widest text-coral font-semibold">Updates</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slateDeep dark:text-white mt-1">News &amp; Milestones</h1>
+      <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
+        Selected updates on publications, conference presentations, scholarships, internships, and academic milestones.
+      </p>
+    </div>
+
+    <!-- News Timeline -->
+    <section class="bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 sm:p-8 shadow-sm">
+      <ul class="divide-y divide-slate-100 dark:divide-slate-700/70 text-sm">
+
+        <li class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <span class="font-mono text-xs text-coral font-semibold w-28 shrink-0">Aug 2026</span>
+          <span class="text-slate-700 dark:text-slate-200">
+            My first ever <strong>ICSE Research Track</strong> paper was accepted to be presented at <strong>ICSE 2027</strong> in Dublin, Ireland.
+          </span>
+        </li>
+
+        <li class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <span class="font-mono text-xs text-slateDeep dark:text-slate-300 font-semibold w-28 shrink-0">Jul 2026</span>
+          <span class="text-slate-700 dark:text-slate-200">
+            Presented two of my Ph.D. chapters at <strong>FSE 2026</strong> in Montreal.
+          </span>
+        </li>
+
+        <li class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <span class="font-mono text-xs text-slateDeep dark:text-slate-300 font-semibold w-28 shrink-0">Apr 2026</span>
+          <span class="text-slate-700 dark:text-slate-200">
+            Secured a place to serve as a Student Volunteer at <strong>FSE 2026</strong> in Montreal.
+          </span>
+        </li>
+
+        <li class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <span class="font-mono text-xs text-slateDeep dark:text-slate-300 font-semibold w-28 shrink-0">2026</span>
+          <span class="text-slate-700 dark:text-slate-200">
+            Joined the <strong>Vector Institute</strong> (Toronto, ON) as an AI Adoption &amp; Partnerships Intern on the Broader Public Sector (BPS) team.
+          </span>
+        </li>
+
+        <li class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <span class="font-mono text-xs text-slate-500 dark:text-slate-400 font-semibold w-28 shrink-0">2026</span>
+          <span class="text-slate-700 dark:text-slate-200">
+            Successfully passed the Ph.D. Comprehensive Exam at Queen's University.
+          </span>
+        </li>
+
+        <li class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <span class="font-mono text-xs text-slate-500 dark:text-slate-400 font-semibold w-28 shrink-0">2026</span>
+          <span class="text-slate-700 dark:text-slate-200">
+            Submitted new empirical mining research to <strong>MSR 2027</strong>.
+          </span>
+        </li>
+
+        <li class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <span class="font-mono text-xs text-slate-500 dark:text-slate-400 font-semibold w-28 shrink-0">2025</span>
+          <span class="text-slate-700 dark:text-slate-200">
+            Published <span class="font-medium italic">Towards semantic versioning of open pre-trained language model releases on Hugging Face</span> in <strong>Empirical Software Engineering (EMSE)</strong>.
+          </span>
+        </li>
+
+        <li class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <span class="font-mono text-xs text-slate-500 dark:text-slate-400 font-semibold w-28 shrink-0">May 2024</span>
+          <span class="text-slate-700 dark:text-slate-200">
+            Poster entitled <span class="font-medium italic">"Investigating the Release Practices of Large Language Models: An Empirical Study"</span> accepted at the <strong>Consortium for Software Engineering Research (CSER) Spring Meeting</strong> (June 10–11, 2024) at Queen's University, Kingston, ON.
+          </span>
+        </li>
+
+        <li class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <span class="font-mono text-xs text-slate-500 dark:text-slate-400 font-semibold w-28 shrink-0">Jun 2023</span>
+          <span class="text-slate-700 dark:text-slate-200">
+            Secured a fully funded scholarship to study a Ph.D. in Computing at <strong>Queen's University</strong>, Kingston, Canada.
+          </span>
+        </li>
+
+        <li class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <span class="font-mono text-xs text-slate-500 dark:text-slate-400 font-semibold w-28 shrink-0">Jun 2022</span>
+          <span class="text-slate-700 dark:text-slate-200">
+            Won a <strong>Chinese Government Scholarship</strong> to pursue a Ph.D. in Software Engineering at Northwestern Polytechnical University, China.
+          </span>
+        </li>
+
+        <li class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <span class="font-mono text-xs text-slate-500 dark:text-slate-400 font-semibold w-28 shrink-0">Apr 2021</span>
+          <span class="text-slate-700 dark:text-slate-200">
+            Secured a position to serve as a Student Volunteer at <strong>ICSE 2021</strong> (held online due to COVID-19).
+          </span>
+        </li>
+
+        <li class="py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <span class="font-mono text-xs text-slate-500 dark:text-slate-400 font-semibold w-28 shrink-0">Jun 2019</span>
+          <span class="text-slate-700 dark:text-slate-200">
+            Won a <strong>Chinese Government Scholarship</strong> to study a Master's in Computer Science and Technology at Zhejiang Sci-Tech University, China.
+          </span>
+        </li>
+
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
+      <div>&copy; 2026 Adekunle Akinjobi Ajibode &middot; Kingston, ON, Canada</div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="index.html" class="hover:text-coral transition-colors">About</a>
+        <a href="research.html" class="hover:text-coral transition-colors">Research</a>
+        <a href="tools.html" class="hover:text-coral transition-colors">Tools</a>
+        <a href="mailto:ajibode.a@queensu.ca" class="hover:text-coral transition-colors">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+    const htmlEl = document.documentElement;
+    function updateThemeIcons() {
+      const isDark = htmlEl.classList.contains('dark');
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
+    }
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      htmlEl.classList.add('dark');
+    }
+    updateThemeIcons();
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      updateThemeIcons();
+    });
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
