@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adekunle Akinjobi Ajibode | Ph.D. Candidate & AI Researcher</title>
+  <meta name="description" content="Academic and industry portfolio of Adekunle Akinjobi Ajibode, Ph.D. Candidate in Computing at Queen's University and AI Adoption & Partnerships Intern at the Vector Institute." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Newsreader (Editorial Serif), Inter (Body), JetBrains Mono (Metrics & Tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js for interactive citations visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#1E293B',
+            slateDeep: '#2C3E50',
+            coral: '#E74C3C',
+            coralDark: '#C0392B',
+            night: '#0F172A',
+            nightCard: '#1E293B',
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle glassmorphism and refined transitions */
+    .glass-nav {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .bento-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-3px);
+    }
+    .editorial-grid-bg {
+      background-image: radial-gradient(rgba(44, 62, 80, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .editorial-grid-bg {
+      background-image: radial-gradient(rgba(226, 232, 240, 0.06) 1px, transparent 1px);
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-ink dark:bg-night dark:text-slate-100 font-sans antialiased transition-colors duration-300 editorial-grid-bg">
+
+  <!-- ===================== STICKY GLASSMORPHIC NAVBAR ===================== -->
+  <header class="sticky top-0 z-50 glass-nav bg-paper/85 dark:bg-night/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Mark -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-slateDeep dark:bg-coral text-white font-mono text-xs font-semibold flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          AA
+        </span>
+        <span class="font-serif font-bold text-lg tracking-tight text-slateDeep dark:text-white">
+          Adekunle Ajibode
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-coral transition-colors">About</a>
+        <a href="#research" class="hover:text-coral transition-colors">Research</a>
+        <a href="#tools" class="hover:text-coral transition-colors">Tools</a>
+        <a href="#publications" class="hover:text-coral transition-colors">Publications</a>
+        <a href="#teaching" class="hover:text-coral transition-colors">Teaching</a>
+        <a href="#news" class="hover:text-coral transition-colors">News</a>
+      </nav>
+
+      <!-- Actions: CV Button + Dark Mode Toggle + Mobile Menu Button -->
+      <div class="flex items-center gap-2.5">
+        <a href="cv/Adekunle_Ajibode_CV.pdf" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold border border-slateDeep dark:border-slate-500 text-slateDeep dark:text-slate-100 hover:bg-slateDeep hover:text-white dark:hover:bg-coral dark:hover:border-coral transition-colors">
+          CV
+        </a>
+
+        <!-- Theme Toggle Button -->
+        <button id="themeToggle" type="button" aria-label="Toggle dark mode"
+                class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 text-slateDeep dark:text-amber-300 hover:border-coral transition-colors">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.07l-.71.71M6.34 17.66l-.71.71m12.73 0l-.71-.71M6.34 6.34l-.71-.71M12 7a5 5 0 100 10 5 5 0 000-10z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" type="button" aria-label="Open menu"
+                class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 text-slateDeep dark:text-slate-100">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-paper dark:bg-night px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#about" class="block py-1.5 hover:text-coral">About</a>
+      <a href="#research" class="block py-1.5 hover:text-coral">Research</a>
+      <a href="#tools" class="block py-1.5 hover:text-coral">Tools</a>
+      <a href="#publications" class="block py-1.5 hover:text-coral">Publications</a>
+      <a href="#teaching" class="block py-1.5 hover:text-coral">Teaching</a>
+      <a href="#news" class="block py-1.5 hover:text-coral">News</a>
+      <a href="cv/Adekunle_Ajibode_CV.pdf" target="_blank" class="inline-block mt-2 px-3 py-1.5 rounded-lg border border-slateDeep dark:border-slate-500 text-xs font-mono font-semibold">Download CV</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
+
+    <!-- ===================== ASYMMETRIC HERO + BENTO INTRO ===================== -->
+    <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Profile Card (4 cols) -->
+      <div class="lg:col-span-4 bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-sm">
+        <div class="flex flex-col items-center sm:items-start">
+          <!-- Rounded Profile Avatar with Gradient Border (Replace inner div with <img> when ready) -->
+          <div class="p-1 rounded-2xl bg-gradient-to-br from-slateDeep via-slate-500 to-coral shadow-md mb-5">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-xl bg-slateDeep dark:bg-slate-900 flex items-center justify-center overflow-hidden">
+              <!-- To use your photo later, uncomment the line below and remove the span -->
+              <!-- <img src="assets/profile.jpg" alt="Adekunle Akinjobi Ajibode" class="w-full h-full object-cover" /> -->
+              <span class="font-serif text-4xl font-bold text-white tracking-wider">AA</span>
+            </div>
+          </div>
+
+          <h1 class="font-serif text-2xl font-bold text-slateDeep dark:text-white leading-tight text-center sm:text-left">
+            Adekunle Akinjobi Ajibode
+          </h1>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 text-center sm:text-left">
+            Ph.D. Candidate, School of Computing<br />
+            <span class="font-medium text-slateDeep dark:text-slate-100">Queen's University</span>
+          </p>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 text-center sm:text-left">
+            AI Adoption &amp; Partnerships Intern<br />
+            <span class="font-medium text-coral">Vector Institute</span>
+          </p>
+
+          <div class="w-full border-t border-slate-100 dark:border-slate-700/70 my-4"></div>
+
+          <!-- Location & Copyable Email -->
+          <div class="w-full space-y-2 text-xs font-mono text-slate-600 dark:text-slate-300">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-coral"></span>
+              <span>Kingston, ON, Canada</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/70 px-2.5 py-2 rounded-lg border border-slate-200/70 dark:border-slate-700">
+              <span id="emailText" class="truncate">ajibode.a@queensu.ca</span>
+              <button onclick="copyEmail()" type="button" title="Copy email"
+                      class="text-slateDeep dark:text-coral hover:opacity-75 font-semibold shrink-0">
+                Copy
+              </button>
+            </div>
+            <p id="copyFeedback" class="hidden text-[11px] text-emerald-600 dark:text-emerald-400">
+              Email copied to clipboard.
+            </p>
+          </div>
+
+          <div class="w-full border-t border-slate-100 dark:border-slate-700/70 my-4"></div>
+
+          <!-- External Links -->
+          <div class="w-full flex flex-wrap gap-2 text-xs font-mono">
+            <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer"
+               class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slateDeep hover:text-white dark:hover:bg-coral transition-colors">
+              Google Scholar
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+               class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slateDeep hover:text-white dark:hover:bg-coral transition-colors">
+              GitHub
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+               class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slateDeep hover:text-white dark:hover:bg-coral transition-colors">
+              LinkedIn
+            </a>
+            <a href="mailto:ajibode.a@queensu.ca"
+               class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slateDeep hover:text-white dark:hover:bg-coral transition-colors">
+              Email
+            </a>
+            <a href="cv/Adekunle_Ajibode_CV.pdf" target="_blank" rel="noopener noreferrer"
+               class="px-3 py-1.5 rounded-lg bg-slateDeep text-white hover:bg-coral transition-colors">
+              CV
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Editorial Bio Card (8 cols) -->
+      <div class="lg:col-span-8 flex flex-col gap-6">
+        <!-- Status & Origin Pills -->
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-coral/10 text-coralDark dark:bg-coral/20 dark:text-coral border border-coral/25">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-coral"></span>
+            </span>
+            Open to 2027 Faculty, Postdoc &amp; Industry Data/AI Roles
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono bg-white dark:bg-nightCard border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+            Nigeria &rarr; China &rarr; Canada
+          </span>
+        </div>
+
+        <!-- Headline & Bio Paragraphs -->
+        <div class="bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 sm:p-8 shadow-sm space-y-5">
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slateDeep dark:text-white leading-tight">
+            Engineering reliable, transparent, and governable <span class="text-coral italic font-semibold">AI supply chains</span>.
+          </h2>
+          <p class="text-[15.5px] leading-relaxed text-slate-700 dark:text-slate-300">
+            I am a Ph.D. candidate in the School of Computing at Queen's University (Kingston, ON, Canada), working within the Software Analysis and Intelligence Lab (SAIL) and MCIS Lab, and currently serving as an AI Adoption &amp; Partnerships Intern with the Broader Public Sector team at the Vector Institute in Toronto. My research sits at the intersection of empirical software engineering, large-scale repository mining, and AI supply chain release engineering.
+          </p>
+          <p class="text-[15.5px] leading-relaxed text-slate-700 dark:text-slate-300">
+            My dissertation investigates how open pre-trained language models (PTLMs) are versioned, documented, synchronized, and governed across platforms like Hugging Face and GitHub. By combining mining software repositories with applied machine learning, I design practical tools for semantic versioning, metadata imputation, and producer-consumer alignment that help organizations adopt open-weight AI systems safely and responsibly.
+          </p>
+
+          <!-- Highlighted Tags -->
+          <div class="pt-2 flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slateDeep dark:text-slate-200">Empirical Software Engineering</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slateDeep dark:text-slate-200">AI Supply Chain</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slateDeep dark:text-slate-200">PTLM Release Engineering</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slateDeep dark:text-slate-200">AI Governance</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slateDeep dark:text-slate-200">Metadata Imputation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESEARCH IMPACT BENTO GRID ===================== -->
+    <section aria-labelledby="impact-heading" class="space-y-4">
+      <div class="flex items-end justify-between">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-coral font-semibold">Research at a glance</p>
+          <h2 id="impact-heading" class="font-serif text-2xl sm:text-3xl font-bold text-slateDeep dark:text-white mt-1">
+            Measurable Impact &amp; Scale
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="bento-card bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-5 shadow-sm hover:border-coral">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-slateDeep dark:text-white">5+</div>
+          <div class="mt-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">Peer-Reviewed Papers</div>
+        </div>
+
+        <div class="bento-card bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-5 shadow-sm hover:border-coral">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-coral">100+</div>
+          <div class="mt-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">Google Scholar Citations</div>
+        </div>
+
+        <div class="bento-card bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-5 shadow-sm hover:border-coral">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-slateDeep dark:text-white">499k+</div>
+          <div class="mt-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">Hugging Face Repos Analyzed</div>
+        </div>
+
+        <div class="bento-card bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-5 shadow-sm hover:border-coral">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-slateDeep dark:text-white">317k+</div>
+          <div class="mt-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">Models in SemFin Evaluation</div>
+        </div>
+
+        <div class="bento-card bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-5 shadow-sm hover:border-coral">
+          <div class="font-mono text-2xl sm:text-3xl font-bold text-slateDeep dark:text-white">4</div>
+          <div class="mt-1.5 text-xs font-mono text-slate-500 dark:text-slate-400">Journals Reviewed (EMSE, JSS, IEEE Access, IJDSA)</div>
+        </div>
+
+        <div class="bento-card bg-slateDeep dark:bg-coral/90 rounded-2xl border border-slateDeep dark:border-coral p-5 shadow-sm text-white">
+          <div class="font-mono text-xl sm:text-2xl font-bold leading-tight">ICSE 2027</div>
+          <div class="mt-1.5 text-xs font-mono text-slate-200 dark:text-white/90">Research Track Accepted</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INTERACTIVE DATA VISUALIZATION ROW ===================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Left Card: Citations & Milestones Chart -->
+      <div class="bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-sm flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-slateDeep dark:text-white">Citations &amp; Milestones</h3>
+            <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Annual Google Scholar citation trajectory</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-coral/10 text-coral font-semibold">Interactive</span>
+        </div>
+        <div class="relative h-64 w-full">
+          <canvas id="citationsChart"></canvas>
+        </div>
+        <p class="mt-3 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+          * Replace the placeholder array in the script with your exact yearly Google Scholar counts.
+        </p>
+      </div>
+
+      <!-- Right Card: Core Collaboration & Venue Ecosystem -->
+      <div class="bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-slateDeep dark:text-white">Collaboration &amp; Venue Ecosystem</h3>
+              <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Labs, advisors, collaborators, and target venues</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slateDeep dark:text-slate-300">Network</span>
+          </div>
+
+          <!-- Layered Ecosystem Diagram -->
+          <div class="space-y-4 mt-4">
+            <!-- Institutions -->
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">Institutions &amp; Labs</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="bento-card px-3 py-1.5 rounded-lg bg-slateDeep text-white text-xs font-mono font-medium">Queen's University (SAIL &amp; MCIS)</span>
+                <span class="bento-card px-3 py-1.5 rounded-lg bg-coral text-white text-xs font-mono font-medium">Vector Institute (BPS Team)</span>
+              </div>
+            </div>
+
+            <!-- Supervisors & Collaborators -->
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">Supervisors &amp; Key Collaborators</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="bento-card px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slateDeep dark:text-slate-200">Prof. Bram Adams</span>
+                <span class="bento-card px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slateDeep dark:text-slate-200">Prof. Ahmed E. Hassan</span>
+                <span class="bento-card px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slateDeep dark:text-slate-200">Oussama Ben Sghaier</span>
+              </div>
+            </div>
+
+            <!-- Target Venues -->
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">Publishing &amp; Reviewing Venues</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="bento-card px-3 py-1 rounded-full border border-coral text-coral text-xs font-mono font-semibold">ICSE</span>
+                <span class="bento-card px-3 py-1 rounded-full border border-slateDeep dark:border-slate-400 text-slateDeep dark:text-slate-200 text-xs font-mono font-semibold">FSE</span>
+                <span class="bento-card px-3 py-1 rounded-full border border-slateDeep dark:border-slate-400 text-slateDeep dark:text-slate-200 text-xs font-mono font-semibold">EMSE</span>
+                <span class="bento-card px-3 py-1 rounded-full border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 text-xs font-mono">IEEE Access</span>
+                <span class="bento-card px-3 py-1 rounded-full border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 text-xs font-mono">MSR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+          <span>Active Reviewer: EMSE, JSS, IEEE Access, IJDSA</span>
+          <span class="text-coral">FSE 2026 SV</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESEARCH PILLARS ===================== -->
+    <section id="research" class="space-y-6">
+      <div>
+        <p class="text-xs font-mono uppercase tracking-widest text-coral font-semibold">Core Agenda</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slateDeep dark:text-white mt-1">
+          Three Pillars of Research
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Pillar 01 -->
+        <article class="bento-card bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-3xl font-bold text-coral/90">01</span>
+            <h3 class="font-serif text-xl font-bold text-slateDeep dark:text-white mt-3">
+              PTLM Release Engineering &amp; Semantic Versioning
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Empirical modeling of how open pre-trained language models evolve on Hugging Face. Introduced the Alert_refined taxonomy and versioning analyses across 499,670 model repositories to quantify release discipline and breaking changes.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-700/70 text-xs font-mono text-slateDeep dark:text-slate-300">
+            499,670 repos analyzed
+          </div>
+        </article>
+
+        <!-- Pillar 02 -->
+        <article class="bento-card bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-3xl font-bold text-coral/90">02</span>
+            <h3 class="font-serif text-xl font-bold text-slateDeep dark:text-white mt-3">
+              Producer-Consumer Alignment &amp; AI Governance
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Investigating gaps between what model producers publish and what downstream developers and regulators need. Accepted at the ICSE 2027 Research Track (Submission ID 4367) to strengthen accountability in open AI ecosystems.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-700/70 text-xs font-mono text-coral font-semibold">
+            ICSE 2027 Accepted (#4367)
+          </div>
+        </article>
+
+        <!-- Pillar 03 -->
+        <article class="bento-card bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-3xl font-bold text-coral/90">03</span>
+            <h3 class="font-serif text-xl font-bold text-slateDeep dark:text-white mt-3">
+              Metadata Imputation &amp; Cross-Platform Sync
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Tackling missing model card metadata via SemFin semantic fingerprinting across 317,133 PTLMs, alongside empirical studies of synchronization drift between Hugging Face model hubs and their upstream GitHub repositories.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-700/70 text-xs font-mono text-slateDeep dark:text-slate-300">
+            317,133 PTLMs in SemFin
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURED TOOLS & ARTIFACTS ===================== -->
+    <section id="tools" class="space-y-6">
+      <div>
+        <p class="text-xs font-mono uppercase tracking-widest text-coral font-semibold">Software &amp; Artifacts</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slateDeep dark:text-white mt-1">
+          Featured Tools &amp; Next-Stage Work
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Tool 1 -->
+        <div class="bento-card bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="font-serif text-xl font-bold text-slateDeep dark:text-white">
+              Semantic Calculator for AI Models
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 shrink-0">Live Tool</span>
+          </div>
+          <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            A web application and Chrome extension that helps AI engineers determine the appropriate semantic version bump (major, minor, patch) when updating open-weight model artifacts and model cards.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Web App</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Chrome Extension</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">SemVer</span>
+          </div>
+        </div>
+
+        <!-- Tool 2 -->
+        <div class="bento-card bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="font-serif text-xl font-bold text-slateDeep dark:text-white">
+              SemFin
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-coral/10 text-coral shrink-0">Research Artifact</span>
+          </div>
+          <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Semantic Fingerprinting framework for large-scale metadata imputation of incomplete Hugging Face model cards, evaluated across 317,133 pre-trained language models.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Python</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">NLP</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Metadata Imputation</span>
+          </div>
+        </div>
+
+        <!-- Tool 3 -->
+        <div class="bento-card bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="font-serif text-xl font-bold text-slateDeep dark:text-white">
+              Multi-Track Job Recommender
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slateDeep dark:text-slate-300 shrink-0">Open Source</span>
+          </div>
+          <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            A local-first recommendation engine designed for Ph.D. graduates navigating faculty, postdoc, and industry data/AI tracks using structured scoring and local LLM summarization.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Python</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">SQLite</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Streamlit</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Ollama</span>
+          </div>
+        </div>
+
+        <!-- Tool 4 / Next Stage -->
+        <div class="bento-card bg-white dark:bg-nightCard rounded-2xl border border-dashed border-coral/60 p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="font-serif text-xl font-bold text-slateDeep dark:text-white">
+              MLR on AI Agent Release Practices
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 shrink-0">In Progress</span>
+          </div>
+          <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Next-stage Multivocal Literature Review (MLR) synthesizing academic and grey literature on how autonomous AI agent frameworks are packaged, evaluated, released, and governed in production.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">AI Agents</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">MLR</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Release Engineering</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SELECTED PUBLICATIONS ===================== -->
+    <section id="publications" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-coral font-semibold">Scholarly Record</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slateDeep dark:text-white mt-1">
+            Selected Publications
+          </h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2 text-xs font-mono" id="pubFilters">
+          <button data-filter="all" class="pub-btn px-3 py-1.5 rounded-lg bg-slateDeep text-white transition-colors">All</button>
+          <button data-filter="conference" class="pub-btn px-3 py-1.5 rounded-lg bg-white dark:bg-nightCard border border-slate-200 dark:border-slate-700 hover:border-coral transition-colors">Conference</button>
+          <button data-filter="journal" class="pub-btn px-3 py-1.5 rounded-lg bg-white dark:bg-nightCard border border-slate-200 dark:border-slate-700 hover:border-coral transition-colors">Journal</button>
+          <button data-filter="preprint" class="pub-btn px-3 py-1.5 rounded-lg bg-white dark:bg-nightCard border border-slate-200 dark:border-slate-700 hover:border-coral transition-colors">Preprint</button>
+        </div>
+      </div>
+
+      <div class="space-y-4" id="pubList">
+        <!-- Pub 1: ICSE 2027 -->
+        <article data-category="conference" class="pub-item bento-card bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-coral text-white">ICSE 2027</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Accepted (Submission ID 4367)</span>
+          </div>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-slateDeep dark:text-white">
+            Producer-consumer alignment in Hugging Face model releases
+          </h3>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+            <span class="font-semibold text-slateDeep dark:text-white underline decoration-coral/60">Adekunle Akinjobi Ajibode</span>, Oussama Ben Sghaier, Bram Adams, Ahmed E. Hassan
+          </p>
+          <p class="mt-1 text-xs font-mono text-slate-500 dark:text-slate-400">
+            49th International Conference on Software Engineering (ICSE 2027), Research Track
+          </p>
+        </article>
+
+        <!-- Pub 2: EMSE / arXiv:2508.10157 -->
+        <article data-category="journal" class="pub-item bento-card bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-slateDeep text-white">EMSE</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">arXiv:2508.10157</span>
+          </div>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-slateDeep dark:text-white">
+            On the synchronization between Hugging Face pre-trained language models and their upstream GitHub repository
+          </h3>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+            <span class="font-semibold text-slateDeep dark:text-white underline decoration-coral/60">Adekunle Akinjobi Ajibode</span> et al.
+          </p>
+          <p class="mt-1 text-xs font-mono text-slate-500 dark:text-slate-400">
+            Empirical Software Engineering (EMSE) &middot; Cross-platform release engineering
+          </p>
+        </article>
+
+        <!-- Pub 3: arXiv:2409.10472 -->
+        <article data-category="preprint" class="pub-item bento-card bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-slate-600 text-white">Preprint</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">arXiv:2409.10472</span>
+          </div>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-slateDeep dark:text-white">
+            Semantic versioning of open pre-trained language model releases on Hugging Face
+          </h3>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+            <span class="font-semibold text-slateDeep dark:text-white underline decoration-coral/60">Adekunle Akinjobi Ajibode</span> et al.
+          </p>
+          <p class="mt-1 text-xs font-mono text-slate-500 dark:text-slate-400">
+            Empirical analysis across 499,670 Hugging Face repositories
+          </p>
+        </article>
+
+        <!-- Pub 4: FSE 2026 Journal First -->
+        <article data-category="conference" class="pub-item bento-card bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-slateDeep text-white">FSE 2026</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Journal First &amp; Student Volunteer</span>
+          </div>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-slateDeep dark:text-white">
+            FSE 2026 Journal First Presentation
+          </h3>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+            <span class="font-semibold text-slateDeep dark:text-white underline decoration-coral/60">Adekunle Akinjobi Ajibode</span>
+          </p>
+          <p class="mt-1 text-xs font-mono text-slate-500 dark:text-slate-400">
+            ACM International Conference on the Foundations of Software Engineering (Montreal, QC, Canada)
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE & TEACHING TIMELINE ===================== -->
+    <section id="teaching" class="space-y-6">
+      <div>
+        <p class="text-xs font-mono uppercase tracking-widest text-coral font-semibold">Background</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slateDeep dark:text-white mt-1">
+          Experience &amp; Teaching Timeline
+        </h2>
+      </div>
+
+      <div class="bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 sm:p-8 shadow-sm">
+        <div class="relative border-l-2 border-slate-200 dark:border-slate-700 ml-3 space-y-8">
+          <!-- Item 1 -->
+          <div class="relative pl-7">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-coral border-4 border-white dark:border-nightCard"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-serif text-lg font-bold text-slateDeep dark:text-white">Vector Institute</h3>
+              <span class="text-xs font-mono text-coral font-semibold">Toronto, ON &middot; 2026</span>
+            </div>
+            <p class="text-sm font-medium text-slate-700 dark:text-slate-200">AI Adoption &amp; Partnerships Intern, Broader Public Sector (BPS) Team</p>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Supporting public sector AI adoption, stakeholder partnerships, and applied AI governance initiatives across Ontario.
+            </p>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="relative pl-7">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slateDeep dark:bg-slate-300 border-4 border-white dark:border-nightCard"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-serif text-lg font-bold text-slateDeep dark:text-white">Queen's University</h3>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Kingston, ON &middot; Present</span>
+            </div>
+            <p class="text-sm font-medium text-slate-700 dark:text-slate-200">Ph.D. Candidate, Research &amp; Data Analyst, Teaching Assistant</p>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Teaching Assistant for <span class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">CMPE 320</span> (Fundamentals of Software Development, C++) and <span class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">CISC 251</span> (Data Analytics).
+            </p>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="relative pl-7">
+            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 border-4 border-white dark:border-nightCard"></span>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-serif text-lg font-bold text-slateDeep dark:text-white">Earlier Academic Roles &amp; Training</h3>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Nigeria &amp; China</span>
+            </div>
+            <ul class="mt-1.5 space-y-1 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
+              <li>Ph.D. Research Study, Northwestern Polytechnical University (China)</li>
+              <li>M.Eng., Zhejiang Sci-Tech University (China)</li>
+              <li>Academic Faculty / Lecturer Role, Igbajo Polytechnic (Nigeria)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RECENT NEWS FEED ===================== -->
+    <section id="news" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-coral font-semibold">Updates</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slateDeep dark:text-white mt-1">
+            Recent News (2026)
+          </h2>
+        </div>
+        <button id="toggleNewsBtn" type="button"
+                class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700 hover:border-coral transition-colors">
+          Show less
+        </button>
+      </div>
+
+      <div class="bg-white dark:bg-nightCard rounded-2xl border border-slate-200/80 dark:border-slate-700/80 p-6 shadow-sm">
+        <ul id="newsList" class="divide-y divide-slate-100 dark:divide-slate-700/70 text-sm">
+          <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <span class="font-mono text-xs text-coral font-semibold w-24 shrink-0">ICSE 2027</span>
+            <span class="text-slate-700 dark:text-slate-200">Paper on producer-consumer alignment in Hugging Face model releases (Submission ID 4367) accepted to the ICSE 2027 Research Track.</span>
+          </li>
+          <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <span class="font-mono text-xs text-slateDeep dark:text-slate-300 font-semibold w-24 shrink-0">2026</span>
+            <span class="text-slate-700 dark:text-slate-200">Joined the Vector Institute (Toronto, ON) as an AI Adoption &amp; Partnerships Intern on the Broader Public Sector team.</span>
+          </li>
+          <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <span class="font-mono text-xs text-slateDeep dark:text-slate-300 font-semibold w-24 shrink-0">2026</span>
+            <span class="text-slate-700 dark:text-slate-200">Presented a Journal First talk and served as a Student Volunteer at FSE 2026 in Montreal.</span>
+          </li>
+          <li class="extra-news py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <span class="font-mono text-xs text-slate-500 dark:text-slate-400 font-semibold w-24 shrink-0">2026</span>
+            <span class="text-slate-700 dark:text-slate-200">Successfully passed the Ph.D. Comprehensive Exam at Queen's University.</span>
+          </li>
+          <li class="extra-news py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <span class="font-mono text-xs text-slate-500 dark:text-slate-400 font-semibold w-24 shrink-0">2026</span>
+            <span class="text-slate-700 dark:text-slate-200">Submitted new empirical mining research to MSR 2027.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
+      <div>
+        &copy; 2026 Adekunle Akinjobi Ajibode &middot; Kingston, ON, Canada
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#about" class="hover:text-coral transition-colors">About</a>
+        <a href="#research" class="hover:text-coral transition-colors">Research</a>
+        <a href="#publications" class="hover:text-coral transition-colors">Publications</a>
+        <a href="mailto:ajibode.a@queensu.ca" class="hover:text-coral transition-colors">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== INTERACTIVE SCRIPTS ===================== -->
+  <script>
+    // 1. Dark Mode Toggle with localStorage persistence
+    const themeToggle = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+    const htmlEl = document.documentElement;
+
+    function updateThemeIcons() {
+      const isDark = htmlEl.classList.contains('dark');
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
+    }
+
+    if (localStorage.getItem('theme') === 'dark' ||
+        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      htmlEl.classList.add('dark');
+    }
+    updateThemeIcons();
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      updateThemeIcons();
+      renderCitationsChart();
+    });
+
+    // 2. Mobile Menu Toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // 3. Copy Email Helper (safe for iframes using execCommand)
+    function copyEmail() {
+      const email = document.getElementById('emailText').textContent.trim();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const feedback = document.getElementById('copyFeedback');
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 2500);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 4. Filterable Publications
+    const filterButtons = document.querySelectorAll('.pub-btn');
+    const pubItems = document.querySelectorAll('.pub-item');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-slateDeep', 'text-white');
+          b.classList.add('bg-white', 'dark:bg-nightCard');
+        });
+        btn.classList.add('bg-slateDeep', 'text-white');
+        btn.classList.remove('bg-white', 'dark:bg-nightCard');
+
+        pubItems.forEach(item => {
+          if (filter === 'all' || item.dataset.category === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 5. Expand/Collapse News Feed
+    const toggleNewsBtn = document.getElementById('toggleNewsBtn');
+    const extraNews = document.querySelectorAll('.extra-news');
+    let newsExpanded = true;
+
+    toggleNewsBtn.addEventListener('click', () => {
+      newsExpanded = !newsExpanded;
+      extraNews.forEach(item => item.classList.toggle('hidden', !newsExpanded));
+      toggleNewsBtn.textContent = newsExpanded ? 'Show less' : 'Show all';
+    });
+
+    // 6. Interactive Citations Chart (Chart.js)
+    let citationsChartInstance = null;
+    function renderCitationsChart() {
+      const ctx = document.getElementById('citationsChart').getContext('2d');
+      const isDark = htmlEl.classList.contains('dark');
+      const textColor = isDark ? '#CBD5E1' : '#475569';
+      const gridColor = isDark ? 'rgba(148, 163, 184, 0.15)' : 'rgba(148, 163, 184, 0.25)';
+
+      if (citationsChartInstance) {
+        citationsChartInstance.destroy();
+      }
+
+      citationsChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['2022', '2023', '2024', '2025', '2026'],
+          datasets: [{
+            label: 'Citations',
+            data: [6, 14, 24, 34, 42],
+            backgroundColor: [
+              '#2C3E50',
+              '#2C3E50',
+              '#2C3E50',
+              '#2C3E50',
+              '#E74C3C'
+            ],
+            borderRadius: 8,
+            borderSkipped: false
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: isDark ? '#0F172A' : '#1E293B',
+              titleFont: { family: 'JetBrains Mono' },
+              bodyFont: { family: 'JetBrains Mono' },
+              padding: 10,
+              cornerRadius: 8
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: textColor, font: { family: 'JetBrains Mono', size: 11 } }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: { color: textColor, font: { family: 'JetBrains Mono', size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    window.addEventListener('load', renderCitationsChart);
+  </script>
+</body>
+</html>
